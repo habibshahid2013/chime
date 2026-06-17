@@ -1,0 +1,19 @@
+node_modules/
+dist/
+*.local
+.DS_Store
+.env
+.env.*
+npm-debug.log*
+yarn-error.log*
+
+# Test / Playwright artifacts
+coverage/
+playwright-report/
+test-results/
+/blob-report/
+.playwright/
+
+# Local tool artifacts
+.playwright-cli/
+chime-preview

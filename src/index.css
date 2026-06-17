@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: #0b1020;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Ambient animated background glow */
+.app-bg {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(900px 600px at 15% 10%, rgba(34, 211, 238, 0.16), transparent 60%),
+    radial-gradient(800px 500px at 85% 90%, rgba(167, 139, 250, 0.18), transparent 60%),
+    #0b1020;
+}
+
+@keyframes float-glow {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.6; }
+  50% { transform: translate3d(0, -24px, 0); opacity: 1; }
+}
+
+.app-bg::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background: radial-gradient(closest-side, rgba(56, 189, 248, 0.10), transparent);
+  animation: float-glow 12s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes ring-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
+.ringing {
+  animation: ring-pulse 0.9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-bg::before,
+  .ringing {
+    animation: none;
+  }
+}
